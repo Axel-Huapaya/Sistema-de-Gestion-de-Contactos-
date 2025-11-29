@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads Tracker | Gestión de Contactos</title>
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+    <style>
+        /* Personalización de colores corporativos */
+        .bg-corporate { background-color: #1e3a8a; } 
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <nav class="bg-corporate p-4 shadow-md">
+        <div class="container mx-auto flex items-center justify-between flex-wrap">
+            <div class="flex items-center flex-shrink-0 text-white mr-6">
+                <span class="font-semibold text-xl tracking-tight">TechConsulting Leads</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center">
+        
+        <div class="lg:max-w-lg lg:w-full md:w-1/2 w-5/6 mb-10 md:mb-0">
+            <img class="object-cover object-center rounded shadow-lg" alt="networking" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+        </div>
+
+        <div class="lg:flex-grow md:w-1/2 lg:pl-24 md:pl-16 flex flex-col md:items-start md:text-left items-center text-center">
+            <h1 class="title-font sm:text-4xl text-3xl mb-4 font-medium text-gray-900">Regístrate para más información
+                <br class="hidden lg:inline-block">Impulsa tu negocio hoy
+            </h1>
+            <p class="mb-8 leading-relaxed text-gray-600">Completa el formulario para que uno de nuestros consultores expertos se ponga en contacto contigo.</p>
+            
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="bg-blue-100 border-t border-b border-blue-500 text-blue-700 px-4 py-3 mb-4 w-full" role="alert">
+                        {% for message in messages %}
+                            <p class="font-bold">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="/" method="POST" class="w-full max-w-lg bg-white p-8 rounded shadow-md">
+                <div class="flex flex-wrap -mx-3 mb-6">
+                    <div class="w-full px-3">
+                        <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="nombre">
+                            Nombre Completo
+                        </label>
+                        <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="nombre" name="nombre" type="text" placeholder="Ej. Ana García" required>
+                    </div>
+                </div>
+                <div class="flex flex-wrap -mx-3 mb-6">
+                    <div class="w-full px-3">
+                        <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="email">
+                            Correo Electrónico
+                        </label>
+                        <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white" id="email" name="email" type="email" placeholder="ana@empresa.com" required>
+                    </div>
+                </div>
+                <div class="flex flex-wrap -mx-3 mb-6">
+                    <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                        <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="telefono">
+                            Teléfono
+                        </label>
+                        <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white" id="telefono" name="telefono" type="text" placeholder="+51 999 000 000">
+                    </div>
+                    <div class="w-full md:w-1/2 px-3">
+                        <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="interes">
+                            Servicio de Interés
+                        </label>
+                        <div class="relative">
+                            <select class="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="interes" name="interes">
+                                <option>Consultoría General</option>
+                                <option>Desarrollo de Software</option>
+                                <option>Auditoría de Seguridad</option>
+                                <option>Cloud Computing</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button class="bg-corporate hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full transition duration-300" type="submit">
+                    Enviar Datos
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
